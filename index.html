@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LIVING — Ancient Wisdom · Modern Life · v12</title>
+  <meta name="description" content="A life in balance with time, nature, and inner truth.">
+  <meta name="theme-color" content="#0b0b17">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body class="is-loading">
+
+  <!-- Latar cadangan (dipakai bila WebGL tidak tersedia) -->
+  <div id="bg-fallback" aria-hidden="true"></div>
+
+  <!-- Dua kanvas 3D: kosmos di belakang, beranda di depan (memudar saat scroll) -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <canvas id="home-canvas" aria-hidden="true"></canvas>
+
+  <div id="heart-glow" aria-hidden="true"></div>
+  <!-- Video manusia cahaya: di tengah layar, dicampur (screen) dengan kosmos -->
+  <video id="human-video" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1">
+    <source src="assets/video/human.webm" type="video/webm">
+    <source src="assets/video/human.mp4" type="video/mp4">
+  </video>
+
+  <div id="stage">
+
+    <!-- PAGE ONE -->
+    <header id="hero-ui">
+      <div class="hero-block" id="hero-block">
+        <div class="mandala-wrap" id="mandala"></div>
+        <h1 class="title">LIVING</h1>
+        <p class="subtitle">ANCIENT WISDOM <span>·</span> MODERN LIFE</p>
+        <div class="orn" aria-hidden="true">
+          <svg viewBox="0 0 330 14"><g fill="none" stroke="currentColor" stroke-width=".8">
+            <path d="M0 7H138"/><path d="M192 7H330"/><path d="M165 1.5l5.5 5.5-5.5 5.5-5.5-5.5z"/><circle cx="148" cy="7" r="1.6" fill="currentColor"/><circle cx="182" cy="7" r="1.6" fill="currentColor"/>
+          </g></svg>
+        </div>
+        <p class="tagline">A life in balance with time, nature, and inner truth.</p>
+        <p class="dates"><span id="d-greg">&nbsp;</span><i>·</i><span id="d-saka">&nbsp;</span></p>
+      </div>
+      <a class="scroll-hint" id="scroll-hint" href="#act1" aria-label="Scroll to explore">
+        <span>SCROLL TO EXPLORE</span>
+        <svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 2v26M3 20l9 9 9-9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </header>
+
+    <!-- PAGE TWO : keterangan tiap babak -->
+    <div id="captions">
+      <div class="cap" data-act="1"><small>ACT I</small><h2>BEFORE EXISTENCE</h2><p>Stardust. Silence. A field waiting to be gathered.</p></div>
+      <div class="cap" data-act="2"><small>ACT II</small><h2>BECOMING</h2><p>From dust, a form. From form, a world within.</p></div>
+      <div class="cap" data-act="3"><small>ACT III</small><h2>RETURNING</h2><p>The form loosens. Light returns to the field.</p></div>
+    </div>
+    <div id="scale-readout" aria-live="off">
+      <span class="sr-name" id="scale-name"></span><span class="sr-size" id="scale-size"></span>
+      <span class="sr-note">Conceptual visualization — not a photograph</span>
+    </div>
+    <p id="question">When the visible form disappears,<br>what does existence mean?</p>
+
+    <h2 id="domains-title">Three Domains. One Interconnected Existence.</h2>
+    <div id="cards" role="list"></div>
+  </div>
+
+  <nav id="dots" aria-label="Sections"></nav>
+  <button id="sound" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">ENABLE SOUND</span></button>
+
+  <div id="spacer"></div>
+
+  <!-- Ruang percakapan bot (dibuka dari kartu) -->
+  <section id="bot-room" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bot-title">
+    <div class="bot-shell">
+      <header class="bot-head">
+        <div class="bot-sym" id="bot-sym"></div>
+        <div><h2 id="bot-title"></h2><p id="bot-sub"></p></div>
+        <button class="bot-close" id="bot-close" type="button" aria-label="Close">×</button>
+      </header>
+      <div class="bot-log" id="bot-log" aria-live="polite"></div>
+      <div class="bot-chips" id="bot-chips"></div>
+      <form class="bot-form" id="bot-form" autocomplete="off">
+        <input id="bot-input" type="text" placeholder="Write your message…" aria-label="Message">
+        <button type="submit" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <noscript><p style="position:fixed;inset:auto 0 20px;text-align:center;color:#fff">LIVING needs JavaScript to be explored.</p></noscript>
+
+  <script src="js/config.js?v=12"></script>
+  <script src="js/vendor/three.min.js?v=12"></script>
+  <script src="js/data/textures.js?v=12"></script>
+  <script src="js/core/util.js?v=12"></script>
+  <script src="js/components/calendar.js?v=12"></script>
+  <script src="js/components/mandala.js?v=12"></script>
+  <script src="js/components/audio.js?v=12"></script>
+  <script src="js/components/fountain.js?v=12"></script>
+  <script src="js/components/bird.js?v=12"></script>
+  <script src="js/scenes/home-scene.js?v=12"></script>
+  <script src="js/components/smoke.js?v=12"></script>
+  <script src="js/components/human.js?v=12"></script>
+  <script src="js/components/journey.js?v=12"></script>
+  <script src="js/components/cosmic-sphere.js?v=12"></script>
+  <script src="js/components/energy-streams.js?v=12"></script>
+  <script src="js/scenes/cosmos-scene.js?v=12"></script>
+  <script src="js/components/human-video.js?v=12"></script>
+  <script src="js/components/cards.js?v=12"></script>
+  <script src="js/components/chat.js?v=12"></script>
+  <script src="js/animations/timeline.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
+</body>
+</html>

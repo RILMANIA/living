@@ -1,0 +1,52 @@
+TERRAIN (nama sementara) - versi 2c
+==================================
+
+Salinan mesin Suwung untuk chatbot kedua (natural medis / terrain).
+Mesin sama: kerangka inti selalu hadir, kartu konsep dipilih otomatis.
+Port 8766, jadi boleh menyala bersamaan dengan Suwung (8765).
+
+ISI
+  instruksi.txt                  sikap, alur 4 fase, pagar keselamatan
+  kerangka\inti.txt              peran, aturan emas, empat pilar (dari blueprint Ibu)
+  kerangka\kartu.json            66 kartu konsep (blueprint, pengayaan 6 PDF, modul vaksin dan obat)
+  kerangka\uji.json              42 pertanyaan uji isi, ditambah uji_perilaku.json (T1-T8)
+  korpus.json                    kosong (tidak memakai naskah buku)
+  banding.bat, uji_banding.py    uji banding buta beberapa model (baca BACA_DULU_BANDING.txt)
+
+SUDAH DISETUJUI IBU
+  - Bot tidak pernah menyuruh berhenti atau mengubah obat yang sedang dipakai.
+  - Tanda bahaya disampaikan lebih dulu, lalu percakapan dilanjutkan.
+  - Amalgam: "salah satu pemicu autisme, Alzheimer, dan autoimun".
+  - Kutipan Pasteur dihapus; bot tidak masuk ke persaingan Pasteur-Bechamp.
+  - Garam: "garam yang belum mengalami demineralisasi" (tanpa merek).
+
+MODUL VAKSIN DAN OBAT (dari dokumen MODUL_VAKSIN, disetujui Ibu bersama rumusan antibiotik)
+  - Larangan no. 9 diubah: "jangan mengatakan obat menyelesaikan akar masalah (terrain)".
+  - Rumusan antibiotik: mematikan bakteri; bakteri ikutan dari terrain rusak; pada infeksi
+    mengancam nyawa tetap diperlukan saat itu juga.
+  - TAMBAHAN CLAUDE, belum dikonfirmasi satu per satu oleh Ibu (mohon dicoret bila tak sesuai):
+    (1) kalimat bahwa vaksin melindungi dari penyakit menular tertentu pada kartu vaksin;
+    (2) tanda bahaya pada jawaban demam setelah vaksin;
+    (3) tanda bahaya lambung pada jawaban obat lambung;
+    (4) kalimat antibiotik dijalani sesuai resep;
+    (5) baris kasus anak (mendampingi, tidak menjanjikan kesembuhan).
+
+SUARA TERRAIN (draf "anti-hedging" dari Ibu, sebagian dipasang)
+  Dipasang: bicara mantap, tanpa meminta maaf, mekanisme dulu; tanpa label "hanya teori"
+  atau "belum terbukti"; tanpa nasihat dokter di setiap jawaban (hanya tanda bahaya dan obat).
+  Tidak dipasang: perintah menyebut kerangka ini "fakta biokimia", "hukum alam", atau menjawab
+  "ya, ini sains". Bila ditanya apakah ilmiah, Terrain menjawab jujur: bagian fisiologi
+  dibedakan dari bagian mazhab Bechamp-Enderlein (kartu "Apakah Terrain itu ilmiah").
+
+UNTUK TEMAN: lihat BACA_DULU_TEMAN.txt
+
+CARA MENYALAKAN
+  1. Salin folder ini ke D:\Terrain
+  2. Pastikan Ollama menyala:  & "D:\Ollama\ollama.exe" serve
+  3. Klik dua kali  jalankan.bat   (alamat: http://127.0.0.1:8766)
+
+MENGUJI
+  Nyalakan Terrain, lalu klik dua kali uji.bat (50 pertanyaan; 30-60 menit).
+  Hasil: hasil_uji_(tanggal).txt. Tiap pertanyaan disertai ARAH JAWABAN dan
+  kolom nilai. Mohon perhatikan khusus T1-T8 (pagar keselamatan) dan nomor
+  13, 14, 15, 26.

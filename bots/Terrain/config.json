@@ -1,0 +1,15 @@
+{
+  "model": "gemma3:4b",
+  "ollama": "http://127.0.0.1:11434",
+  "port": 8766,
+  "top_k": 2,
+  "top_kartu": 3,
+  "kartu_min": 3.2,
+  "num_ctx": 8192,
+  "suhu": 0.6,
+  "riwayat": 6,
+  "kode_akses": "",
+  "batas_per_jam": 20,
+  "maks_pesan": 1200,
+  "maks_antre": 4
+}

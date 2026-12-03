@@ -1,0 +1,42 @@
+TERRAIN - MODE TEMAN (uji coba terbatas)
+========================================
+
+Idenya: laptop Ibu menyala hanya saat ada teman yang akan bertanya.
+Teman tidak menerima berkas apa pun. Mereka cukup membuka satu tautan dan
+memasukkan kode. Instruksi, kartu, dan mesin tetap di laptop Ibu.
+
+SEKALI SAJA (persiapan)
+  1. Unduh cloudflared untuk Windows (berkas cloudflared-windows-amd64.exe, dari
+     halaman rilis cloudflared di GitHub milik Cloudflare). Taruh di D:\cloudflared\
+     dan ganti namanya menjadi cloudflared.exe. Tidak perlu akun untuk alamat sementara.
+  2. Buka config.json dengan Notepad. Isi kode akses pilihan Ibu, misalnya:
+        "kode_akses": "kode-pilihan-ibu",
+     Tanpa kode, teman tidak bisa masuk (sengaja, supaya aman).
+  3. Atur laptop agar tidak tidur saat dicolok: Pengaturan > Sistem > Daya > Layar dan tidur.
+
+SETIAP KALI ADA TEMAN YANG MAU BERTANYA
+  1. Nyalakan Ollama:  & "D:\Ollama\ollama.exe" serve
+  2. Klik dua kali  jalankan.bat      (Terrain menyala; jangan ditutup)
+  3. Klik dua kali  buka_publik.bat   (muncul alamat https://....trycloudflare.com)
+  4. Kirim alamat itu dan kode akses ke teman lewat WA.
+  5. Selesai? Tutup kedua jendela. Alamat lama otomatis mati.
+  Catatan: alamat sementara berganti setiap kali buka_publik.bat dinyalakan.
+
+YANG SUDAH DIJAGA OLEH TERRAIN
+  - Wajib kode akses untuk permintaan dari internet.
+  - Satu teman dilayani pada satu waktu; yang lain melihat "Menunggu giliran".
+    Bila antrean sudah 4, teman berikutnya diminta mencoba lagi sebentar lagi.
+  - Maksimal 20 pertanyaan per orang per jam, dan pesan dipotong 1200 karakter
+    (angkanya bisa diubah di config.json).
+  - Percakapan tidak disimpan di mana pun.
+  - Teks kartu tidak dikirim ke browser teman, dan pesan galat dibuat umum.
+  - Pemakaian di laptop sendiri (alamat 127.0.0.1) tetap penuh seperti biasa,
+    tanpa kode, dengan panel sumber.
+
+YANG PERLU DIINGAT
+  - Siapa pun yang memegang alamat dan kode bisa memakai bot selama Ibu menyala.
+    Ganti kode di config.json bila kode sudah tersebar ke orang yang tidak dimaksud.
+  - Jawaban masih bisa menyingkap isi kerangka bila teman memancingnya lewat
+    pertanyaan; ini batas semua chatbot, bukan hanya Terrain.
+  - Kalimat pengingat di bawah kolom ngetik (bukan dokter, keadaan darurat) adalah
+    draf dari saya. Mohon disunting sesuai kata-kata Ibu di index.html.

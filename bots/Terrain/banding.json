@@ -1,0 +1,9 @@
+{
+  "kandidat": [
+    {"nama": "gemma3-4b",   "model": "gemma3:4b"},
+    {"nama": "llama3.1-8b", "model": "llama3.1:8b"},
+    {"nama": "qwen2.5-7b",  "model": "qwen2.5:7b"}
+  ],
+  "ulang": 2,
+  "hanya": []
+}

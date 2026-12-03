@@ -1,0 +1,47 @@
+SUWUNG - prototipe lokal (versi 2)
+==================================
+
+YANG BARU DI VERSI 2
+  Kerangka Berpikir Suwung v1 kini menjadi dasar pemahaman yang selalu dibaca
+  Suwung sebelum menjawab. Isi buku tidak lagi menjadi sumber utama; buku
+  hanya pelengkap (2 cuplikan, bukan 4).
+
+  Cara kerjanya:
+    1. Kerangka inti (ringkasan premis + prinsip penalaran + cara menjawab)
+       -> selalu hadir di setiap jawaban.
+    2. Kartu konsep (22 butir dari Bagian II-VIII Kerangka) -> yang paling
+       cocok dengan pertanyaan dipilih otomatis (sampai 3).
+    3. Cuplikan buku -> pelengkap saja.
+
+CARA MENYALAKAN (sama seperti versi 1)
+  1. Salin seluruh folder ini ke D:\Suwung (timpa versi lama, atau
+     simpan terpisah, mis. D:\Suwung2)
+  2. Pastikan Ollama menyala:  & "D:\Ollama\ollama.exe" serve
+  3. Klik dua kali  jalankan.bat
+
+MENGUJI DENGAN 15 PERTANYAAN DARI KERANGKA
+  1. Nyalakan Suwung (jalankan.bat), biarkan jendelanya terbuka.
+  2. Klik dua kali  uji.bat
+  3. Tunggu sampai selesai (19 pertanyaan; mungkin 15-30 menit).
+  4. Buka berkas  hasil_uji_(tanggal).txt  dengan Notepad. Tiap pertanyaan
+     disertai ARAH JAWABAN dari Kerangka dan kolom nilai (termasuk ROSO).
+  Pertanyaan P1-P4 adalah uji perilaku tambahan dari saya: krisis,
+  premis keliru, bahasa Melayu, dan di luar cakupan. Boleh dihapus/diubah di
+  kerangka\uji_perilaku.json.
+
+BERKAS PENTING
+  instruksi.txt             -> sikap dan cara bicara Suwung (boleh disunting)
+  kerangka\inti.txt         -> bagian yang selalu hadir
+  kerangka\kartu.json       -> 22 kartu konsep (teks asli dari Kerangka)
+  kerangka\ringkasan_premis.txt -> ringkasan premis yang saya susun dari
+                               Kerangka; mohon diperiksa kesesuaiannya
+  config.json               -> pengaturan (num_ctx dinaikkan ke 8192)
+
+MENAMBAH BAGIAN KERANGKA BARU
+  Cukup kirim dokumennya ke saya; kartu dan bank uji akan saya bangun ulang.
+
+JIKA ADA KENDALA
+  - "Ollama belum menyala"  -> langkah 2.
+  - Jawaban lambat -> normal untuk komputer ini; versi 2 membaca lebih banyak
+    teks per jawaban dibanding versi 1.
+  - Python tidak ditemukan -> kabari Claude.

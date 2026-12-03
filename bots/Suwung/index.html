@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUWUNG</title>
+<style>
+  :root{
+    --bg:#f6f2ea; --panel:#fffdf8; --ink:#2b2722; --muted:#7a7266; --line:#e2dacb;
+    --me:#e9e0cf; --bot:#fffdf8; --accent:#6b5a3e; --warn:#a4491f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1b1916; --panel:#24211d; --ink:#ece6da; --muted:#9a9184; --line:#37322b;
+           --me:#3a342b; --bot:#24211d; --accent:#c9b58c; --warn:#e08a5e; }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif;
+       display:flex;flex-direction:column}
+  header{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{margin:0;font-size:20px;letter-spacing:.32em;font-weight:600}
+  .sub{color:var(--muted);font-size:13px;font-style:italic}
+  .spacer{flex:1}
+  .status{font:12px/1.4 system-ui,sans-serif;color:var(--muted)}
+  .status.bad{color:var(--warn)}
+  button{font:13px system-ui,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+         border-radius:8px;padding:6px 12px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  main{flex:1;overflow-y:auto;padding:18px 16px 8px}
+  .wrap{max-width:760px;margin:0 auto}
+  .kosong{color:var(--muted);text-align:center;margin-top:12vh;font-style:italic}
+  .msg{margin:0 0 16px;display:flex}
+  .msg.me{justify-content:flex-end}
+  .bubble{max-width:88%;padding:11px 15px;border-radius:14px;border:1px solid var(--line);white-space:pre-wrap;word-wrap:break-word}
+  .me .bubble{background:var(--me)}
+  .bot .bubble{background:var(--bot)}
+  details.src{margin:6px 0 0 2px;font:12.5px/1.5 system-ui,sans-serif;color:var(--muted);max-width:88%}
+  details.src summary{cursor:pointer}
+  details.src .p{margin:6px 0;padding:8px 10px;border-left:2px solid var(--line)}
+  details.src b{color:var(--ink);font-weight:600}
+  .galat{color:var(--warn);font:14px system-ui,sans-serif}
+  footer{border-top:1px solid var(--line);padding:10px 16px 14px;background:var(--bg)}
+  form{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:flex-end}
+  textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+           border-radius:12px;padding:10px 13px;font:inherit;min-height:46px;max-height:160px}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  #kirim{padding:11px 18px;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+  #kirim:disabled{opacity:.5;cursor:default}
+  @media (max-width:520px){ .sub{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>SUWUNG</h1>
+  <span class="sub">teman bicara yang tenang</span>
+  <span class="spacer"></span>
+  <span class="status" id="status">memeriksa…</span>
+  <button id="baru" type="button">Percakapan baru</button>
+</header>
+
+<main id="main"><div class="wrap" id="log">
+  <div class="kosong" id="kosong">Silakan bertanya. Apa yang sedang ada di benakmu?</div>
+</div></main>
+
+<footer>
+  <form id="form">
+    <textarea id="tanya" rows="1" placeholder="Tulis pertanyaan atau cerita…" autofocus></textarea>
+    <button id="kirim" type="submit">Kirim</button>
+  </form>
+</footer>
+
+<script>
+const log = document.getElementById('log'), main = document.getElementById('main');
+const ta = document.getElementById('tanya'), btn = document.getElementById('kirim');
+let riwayat = [], sibuk = false;
+
+function el(tag, cls, txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; }
+function turun(){ main.scrollTop = main.scrollHeight; }
+
+fetch('/api/status').then(r=>r.json()).then(s=>{
+  const st = document.getElementById('status');
+  if(!s.ollama){ st.textContent='Ollama belum menyala'; st.classList.add('bad'); }
+  else if(!s.model_ada){ st.textContent='model '+s.model+' belum terunduh'; st.classList.add('bad'); }
+  else { st.textContent = s.model+' · '+s.potongan+' potongan naskah'; }
+}).catch(()=>{ const st=document.getElementById('status'); st.textContent='server tidak terjangkau'; st.classList.add('bad'); });
+
+function tambah(peran, teks){
+  const k = document.getElementById('kosong'); if(k) k.remove();
+  const row = el('div','msg '+(peran==='user'?'me':'bot'));
+  const b = el('div','bubble', teks); row.appendChild(b);
+  log.appendChild(row); turun();
+  return {row, b};
+}
+
+async function kirim(teks){
+  sibuk = true; btn.disabled = true;
+  tambah('user', teks);
+  const bot = tambah('assistant', '…');
+  let jawab = '', sumber = [];
+  try{
+    const resp = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({pesan: teks, riwayat: riwayat})});
+    if(!resp.ok){ throw new Error('server menjawab '+resp.status); }
+    const rd = resp.body.getReader(), dec = new TextDecoder('utf-8');
+    let sisa = '';
+    while(true){
+      const {value, done} = await rd.read(); if(done) break;
+      sisa += dec.decode(value, {stream:true});
+      let i;
+      while((i = sisa.indexOf('\n')) >= 0){
+        const baris = sisa.slice(0,i).trim(); sisa = sisa.slice(i+1);
+        if(!baris) continue;
+        const j = JSON.parse(baris);
+        if(j.sumber) sumber = j.sumber;
+        if(j.t){ jawab += j.t; bot.b.textContent = jawab; turun(); }
+        if(j.galat){ bot.b.textContent=''; bot.b.appendChild(el('span','galat', j.galat)); }
+      }
+    }
+  }catch(e){
+    bot.b.textContent=''; bot.b.appendChild(el('span','galat','Tidak dapat terhubung: '+e.message));
+  }
+  if(jawab){
+    riwayat.push({role:'user', content:teks}, {role:'assistant', content:jawab});
+    if(sumber.length){
+      const d = el('details','src'); d.appendChild(el('summary','', 'Naskah yang dibaca ('+sumber.length+')'));
+      sumber.forEach(s=>{ const p=el('div','p'); const b=el('b','', s.buku+' · '+s.bab); p.appendChild(b); p.appendChild(el('div','', s.teks+'…')); d.appendChild(p); });
+      bot.row.parentNode.insertBefore(d, bot.row.nextSibling);
+    }
+  }
+  sibuk = false; btn.disabled = false; ta.focus(); turun();
+}
+
+document.getElementById('form').addEventListener('submit', e=>{
+  e.preventDefault(); const t = ta.value.trim(); if(!t || sibuk) return;
+  ta.value=''; ta.style.height='auto'; kirim(t);
+});
+ta.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); document.getElementById('form').requestSubmit(); } });
+ta.addEventListener('input', ()=>{ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,160)+'px'; });
+document.getElementById('baru').addEventListener('click', ()=>{
+  if(sibuk) return; riwayat=[]; log.innerHTML='<div class="kosong" id="kosong">Silakan bertanya. Apa yang sedang ada di benakmu?</div>'; ta.focus();
+});
+</script>
+</body>
+</html>
